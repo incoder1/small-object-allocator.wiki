@@ -38,7 +38,9 @@ Windows implementation using private heap, additional to the process default hea
 UNIX (POSIX) implementation refer to standard library allocator, which usually variants on Doug Lea allocator i.e. GNU STD LIBC implementing PDMAlloc.
 
 ### Small object allocator to JE-Malloc
+
 JE-Malloc is general propose allocator, it is optimized for server size application and or operating sytems kernel. For example FreeBSD using it inside the kernel. JE malloc is generally better from compiler optimization prospective. For example if you have something like:
+
 [code,c++]
 ----
 MySmallObject **ptrArray = ::je_malloc( sizeof(MySmallObject*) * 100);
@@ -48,6 +50,7 @@ for(std::size_t i=0; i < 100; i++) {
 }
 ....
 ----
+
 C++ compiler more likely optimize multiple calls to je_malloc (exactly like a call to std::malloc or std::new) to a single call to the big chunk of memory. As you may assume compiler can not do the same thing for small object allocator.
 
 JE malloc is general propose - i.e. complicated and huge library, for example Windows version compiled with MinGW 64 will add about 23 additional megabytes to your application binary size. I.e. if you use static linking + 23 mb into app.exe file, dynamic linking + jemalloc.dll (23 mb) into distribution directory.
