@@ -64,7 +64,7 @@ Allocator is not designed to speed up work of std::allocator for STL containers 
 
 ## Usage
 Typical use case of using library
-[code,c++]
+[source,C++]
 ----
 #include <object.hpp>
 
