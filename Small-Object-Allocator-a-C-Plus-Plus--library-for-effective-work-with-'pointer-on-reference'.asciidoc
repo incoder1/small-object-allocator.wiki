@@ -40,15 +40,14 @@ UNIX (POSIX) implementation refer to standard library allocator, which usually v
 ### Small object allocator to JE-Malloc
 
 JE-Malloc is general propose allocator, it is optimized for server size application and or operating sytems kernel. For example FreeBSD using it inside the kernel. JE malloc is generally better from compiler optimization prospective. For example if you have something like:
-
-[code,c++]
+[source,C++]
 ----
-MySmallObject **ptrArray = ::je_malloc( sizeof(MySmallObject*) * 100);
-for(std::size_t i=0; i < 100; i++) {
-  void *p = ::je_malloc(sizeof(MySmallObject));
-  ptrArray[i] = new (p) MySmallObject(); 
-}
-....
+ MySmallObject **ptrArray = ::je_malloc( sizeof(MySmallObject*) * 100);
+ for(std::size_t i=0; i < 100; i++) {
+   void *p = ::je_malloc(sizeof(MySmallObject));
+   ptrArray[i] = new (p) MySmallObject(); 
+ }
+ ....
 ----
 
 C++ compiler more likely optimize multiple calls to je_malloc (exactly like a call to std::malloc or std::new) to a single call to the big chunk of memory. As you may assume compiler can not do the same thing for small object allocator.
@@ -86,9 +85,9 @@ int main(int argc, const char **argv) {
 ----
 
 ## Tested compilers and Platforms
-Microsoft Windows (Vista is minimal supported version)
-GCC-TDM (MinGW 32/64) v 5.1 
-LLVM CLang 
-Linux Kernel v3
-GCC 5.5
-CLang 
+- Microsoft Windows (Vista is minimal supported version)
+ -- GCC-TDM (MinGW 32/64) v 5.1 
+ -- LLVM CLang 
+- Linux Kernel v3
+  -- GCC 5.5
+  -- LLVM CLang 
