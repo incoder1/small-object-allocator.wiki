@@ -27,7 +27,7 @@ Each pool contains thread specific (Hazard pointer) on the middle level allocato
 Memory can be freed from the same thread, or from another thread. In first scenario no blocking happening at all, second scenario doing write lock.
 
 ### Middle level allocator
-Arena - AVL interval tree (tree allocator) which holding low level allocators in their nodes. Previously used tree lead used as a cache value. 
+Arena - AVL interval tree (tree allocator) which holding low level allocators in their nodes. Previously used tree leaf, saved in a variable for caching proposes. 
 AVL balancing choose over the Red-Black tree, since tree is mostly used for search and inserting new nodes when deleting nodes is rare operation. AVL trees are better for searching, and same in tree leaf insertions to Red-Back tree. In the same time AVL trees slower in tree leaf deletion.
 
 ### Low level allocator
