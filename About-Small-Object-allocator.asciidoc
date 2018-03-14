@@ -2,7 +2,7 @@ Memory allocator for C++ small objects. Small object means object with size from
 
 Allocation method originally described by Andrei Alexandrescu in "Modern C++ design" book (also know as free list, or pull allocator). 
 Anyway original memory allocator from Loki library is depreciated noways, because it was designed for single core CPU's architecture, as well as it is much slowed comparative to most memory allocators you have in your lib std++.
-Andrei using mutex to synchronize access to the allocator, which brings to kernel context switch which is performance expensive and a general performance bottleneck. 
+Andrei using mutex to synchronize access to the allocator, which brings to performance expensive kernel context switch.   Thread synchronization general well known memory allocation algoritms performance bottleneck. 
 
 This memory allocator is optimized for multi-core-multithreading apps. 
 Allocator is optimized for random allocation of small object controlled by boost intrusive_ptr an embedded atomic reference counting smart pointer, and can be used when memory allocation speed is important. 
